@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Infografis Interaktif — Model Komunikasi Lasswell (1948)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Konfigurasi Warna Kustom Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0f294a',
+              light: '#1a3f6f',
+              dark: '#091a30',
+            },
+            gold: {
+              DEFAULT: '#f5b82e',
+              light: '#fcd36d',
+              dark: '#d99b16',
+            },
+            surface: '#f4f7fb',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 41, 74, 0.12)',
+            glow: '0 0 25px rgba(245, 184, 46, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+    body {
+      background-color: #f4f7fb;
+      color: #1e293b;
+      font-family: 'Inter', sans-serif;
+      padding-bottom: 4.5rem; /* Ruang untuk bottom nav di mobile */
+    }
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fluid-title {
+      font-size: clamp(2rem, 6vw, 3.75rem);
+      line-height: 1.1;
+    }
+    .fluid-section-title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+    /* Sembunyikan scrollbar di horizontal pill nav mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animasi Transisi Halus */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-slide {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Animasi Panah Mengalir */
+    @keyframes pulseArrow {
+      0%, 100% { transform: translateY(0); opacity: 0.65; }
+      50% { transform: translateY(4px); opacity: 1; }
+    }
+    .arrow-bounce {
+      animation: pulseArrow 1.4s infinite ease-in-out;
+    }
+    /* Node Aktif pada Diagram */
+    .node-active {
+      background-color: #0f294a !important;
+      color: #ffffff !important;
+      border-color: #f5b82e !important;
+      transform: scale(1.02);
+      box-shadow: 0 12px 28px -8px rgba(15, 41, 74, 0.32);
+    }
+    .node-active .node-badge {
+      background-color: #f5b82e !important;
+      color: #0f294a !important;
+    }
+    .node-active .node-subtitle {
+      color: #cbd5e1 !important;
+    }
+    /* Dekorasi Latar Hero */
+    .hero-pattern {
+      background-image: radial-gradient(rgba(245, 184, 46, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-navy">
+
+  <!-- Navigasi Sticky Ringkas (Atas) -->
+  <nav class="sticky top-0 z-50 bg-navy/95 backdrop-blur-md border-b border-white/10 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2">
+      <a href="#hero" class="flex items-center gap-2.5 group shrink-0 min-h-[44px]">
+        <span class="w-9 h-9 rounded-xl bg-gold text-navy flex items-center justify-center font-heading font-extrabold text-lg shadow-sm group-hover:rotate-6 transition-transform">
+          L
+        </span>
+        <div class="leading-tight">
+          <span class="block text-white font-heading font-bold text-sm sm:text-base tracking-wide">MODEL LASSWELL</span>
+          <span class="block text-gold text-[10px] sm:text-[11px] font-medium">Ilmu Komunikasi • 1948</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-200">
+        <a href="#hero" class="px-3.5 py-2 rounded-lg hover:bg-white/10 hover:text-gold transition-colors min-h-[44px] flex items-center">Profil</a>
+        <a href="#diagram" class="px-3.5 py-2 rounded-lg hover:bg-white/10 hover:text-gold transition-colors min-h-[44px] flex items-center">Diagram Alur</a>
+        <a href="#kasus" class="px-3.5 py-2 rounded-lg hover:bg-white/10 hover:text-gold transition-colors min-h-[44px] flex items-center">Bedah Kasus</a>
+        <a href="#evaluasi" class="px-3.5 py-2 rounded-lg hover:bg-white/10 hover:text-gold transition-colors min-h-[44px] flex items-center">Kelebihan & Kelemahan</a>
+        <a href="#kuis" class="ml-2 px-4 py-2 rounded-xl bg-gold text-navy font-semibold hover:bg-gold-light transition-all shadow-sm min-h-[44px] flex items-center">Mini Kuis</a>
+      </div>
+      <a href="#kuis" class="md:hidden px-3.5 py-2 rounded-xl bg-gold text-navy text-xs font-bold min-h-[44px] inline-flex items-center justify-center shrink-0">
+        Mulai Kuis
+      </a>
+    </div>
+  </nav>
+
+  <!-- Sticky Bottom Navigation Bar (Khusus Mobile) -->
+  <nav aria-label="Navigasi Mobile" class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur-md border-t border-white/15 px-1.5 py-1.5 shadow-[0_-4px_20px_rgba(9,26,48,0.25)]">
+    <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+      <a href="#hero" class="flex flex-col items-center justify-center min-h-[46px] rounded-xl text-slate-200 hover:bg-white/10 hover:text-gold active:bg-white/15 transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+        <span class="text-[10px] font-semibold leading-none">Profil</span>
+      </a>
+      <a href="#diagram" class="flex flex-col items-center justify-center min-h-[46px] rounded-xl text-slate-200 hover:bg-white/10 hover:text-gold active:bg-white/15 transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>
+        <span class="text-[10px] font-semibold leading-none">Diagram</span>
+      </a>
+      <a href="#kasus" class="flex flex-col items-center justify-center min-h-[46px] rounded-xl text-slate-200 hover:bg-white/10 hover:text-gold active:bg-white/15 transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+        <span class="text-[10px] font-semibold leading-none">Kasus</span>
+      </a>
+      <a href="#evaluasi" class="flex flex-col items-center justify-center min-h-[46px] rounded-xl text-slate-200 hover:bg-white/10 hover:text-gold active:bg-white/15 transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+        <span class="text-[10px] font-semibold leading-none">Evaluasi</span>
+      </a>
+      <a href="#kuis" class="flex flex-col items-center justify-center min-h-[46px] rounded-xl bg-gold/15 text-gold hover:bg-gold hover:text-navy transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
+        <span class="text-[10px] font-bold leading-none">Kuis</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- 1. HEADER & PROFIL TOKOH (HERO CARD) -->
+  <header id="hero" class="relative bg-navy text-white overflow-hidden hero-pattern">
+    <!-- Aksen Lingkaran Dekoratif -->
+    <div class="absolute -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-20 w-64 h-64 sm:w-80 sm:h-80 bg-blue-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 md:py-20">
+      <div class="text-center max-w-3xl mx-auto mb-8 md:mb-14">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold text-navy font-heading font-bold text-xs sm:text-sm tracking-wider uppercase shadow-glow mb-4 sm:mb-5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          Ilmu Komunikasi • 1948
+        </span>
+        <h1 class="fluid-title font-heading font-extrabold tracking-tight mb-4">
+          MODEL <span class="text-gold">LASSWELL</span>
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-lg leading-relaxed px-1">
+          Salah satu model komunikasi klasik paling berpengaruh yang merumuskan proses komunikasi massa secara sistematis melalui lima pertanyaan mendasar.
+        </p>
+      </div>
+
+      <!-- Kartu Profil Tokoh -->
+      <div class="bg-white text-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 max-w-4xl mx-auto border border-white/20">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-7 md:gap-10">
+          <!-- Foto Tokoh dengan Bingkai & Fallback -->
+          <div class="relative shrink-0 group">
+            <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1.5 bg-gradient-to-tr from-gold via-gold-light to-navy shadow-xl">
+              <div class="w-full h-full rounded-full overflow-hidden bg-navy flex items-center justify-center relative">
+                <img
+                  id="lasswell-photo"
+                  src="https://pi.lib.uchicago.edu/1001/dig/photoarchive/apf1-10329/r"
+                  alt="Potret Harold Dwight Lasswell"
+                  class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  onerror="this.style.display='none'; document.getElementById('lasswell-fallback').classList.remove('hidden');"
+                />
+                <!-- Fallback SVG / Inisial jika gambar gagal dimuat -->
+                <div id="lasswell-fallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-navy text-gold">
+                  <svg class="w-16 h-16 mb-1 opacity-90" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z"/>
+                  </svg>
+                  <span class="font-heading font-extrabold text-sm tracking-widest">H.D.L</span>
+                </div>
+              </div>
+            </div>
+            <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-navy text-gold font-heading font-bold text-xs px-3.5 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">
+              1902 – 1978
+            </div>
+          </div>
+
+          <!-- Detail Informasi Tokoh -->
+          <div class="flex-1 text-center md:text-left space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Nama Tokoh</p>
+                <h2 class="text-2xl sm:text-3xl font-heading font-extrabold text-navy">Harold Dwight Lasswell</h2>
+              </div>
+              <div class="inline-flex sm:flex-col items-center sm:items-end justify-center bg-surface px-4 py-2 rounded-2xl border border-slate-200/80">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-2 sm:mr-0">Tahun Pengembangan</span>
+                <span class="text-2xl sm:text-3xl font-heading font-extrabold text-navy leading-none">1948</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+              <div class="bg-surface rounded-2xl p-4 border border-slate-100">
+                <div class="flex items-center gap-2 text-navy font-heading font-bold text-xs uppercase tracking-wider mb-1.5">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span>
+                  Bidang Keilmuan
+                </div>
+                <p class="text-sm sm:text-base font-semibold text-slate-800">Ilmu politik dan komunikasi massa</p>
+              </div>
+              <div class="bg-surface rounded-2xl p-4 border border-slate-100">
+                <div class="flex items-center gap-2 text-navy font-heading font-bold text-xs uppercase tracking-wider mb-1.5">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span>
+                  Kontribusi Utama
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  Merumuskan model komunikasi klasik yang menjadi dasar kajian proses komunikasi dan propaganda.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-16 md:space-y-20">
+
+    <!-- 2. DIAGRAM ALUR INTERAKTIF (5 UNSUR UTAMA) -->
+    <section id="diagram" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Alur Linear Satu Arah</span>
+          <h2 class="fluid-section-title font-heading font-extrabold text-navy mt-1">Diagram Model Lasswell</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Ketuk setiap unsur di bawah ini untuk melihat penjelasan lengkapnya, atau putar alur secara otomatis.
+          </p>
+        </div>
+        <button
+          id="btn-autoplay"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-navy text-white font-heading font-semibold text-sm hover:bg-navy-light active:scale-95 transition-all shadow-soft shrink-0 cursor-pointer w-full sm:w-auto"
+        >
+          <svg id="icon-play" class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="icon-pause" class="w-4 h-4 text-gold hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+          <span id="text-autoplay">Putar Alur</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Kolom Kiri: Diagram Vertikal 5 Node -->
+        <div class="lg:col-span-5 flex flex-col items-stretch">
+          <div id="diagram-nodes" class="space-y-1">
+            <!-- Node dirender melalui JavaScript -->
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Panel Detail Dinamis -->
+        <div class="lg:col-span-7 sticky top-24">
+          <div id="detail-panel" class="bg-white rounded-3xl shadow-soft border border-slate-200/80 p-6 sm:p-8 transition-all">
+            <!-- Konten detail diisi oleh JavaScript -->
+          </div>
+
+          <!-- Tabel Ringkas Unsur-Unsur Model Lasswell -->
+          <div class="mt-6 bg-white rounded-3xl shadow-soft border border-slate-200/80 overflow-hidden">
+            <div class="bg-navy px-6 py-3.5 flex items-center justify-between">
+              <h3 class="text-white font-heading font-bold text-sm tracking-wide uppercase">Tabel Ringkas Unsur Model Lasswell</h3>
+              <span class="text-xs text-gold font-semibold">5 Komponen</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-surface text-navy text-xs uppercase font-bold border-b border-slate-200">
+                  <tr>
+                    <th class="px-5 py-3">Unsur</th>
+                    <th class="px-5 py-3">Penjelasan Singkat</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700" id="summary-table-body">
+                  <!-- Baris diisi JS agar sinkron dengan klik -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BEDAH KASUS AKTUAL INTERAKTIF -->
+    <section id="kasus" class="scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Penerapan Nyata</span>
+        <h2 class="fluid-section-title font-heading font-extrabold text-navy mt-1">Bedah Kasus Aktual Interaktif</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Pelajari bagaimana lima unsur Lasswell bekerja pada fenomena sosial nyata, atau uji dengan kasus buatanmu sendiri.
+        </p>
+      </div>
+
+      <!-- Tab Switcher (Ramah Sentuh di Mobile) -->
+      <div class="flex justify-center mb-6 sm:mb-8">
+        <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-1.5 bg-white rounded-2xl shadow-soft border border-slate-200/80 gap-1">
+          <button
+            id="tab-bullying"
+            type="button"
+            class="px-3 sm:px-5 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-heading font-bold transition-all bg-navy text-white shadow-sm cursor-pointer"
+          >
+            Kasus: Bullying
+          </button>
+          <button
+            id="tab-custom"
+            type="button"
+            class="px-3 sm:px-5 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-heading font-bold transition-all text-slate-600 hover:bg-surface hover:text-navy cursor-pointer"
+          >
+            Kasus Mandiri
+          </button>
+        </div>
+      </div>
+
+      <!-- Konten Tab 1: Kasus Bullying -->
+      <div id="content-bullying" class="bg-white rounded-3xl shadow-soft border border-slate-200/80 p-6 sm:p-8 md:p-10 animate-fade-slide">
+        <!-- Deskripsi Kasus -->
+        <div class="flex flex-col md:flex-row gap-6 items-center bg-surface rounded-2xl p-5 sm:p-6 mb-8 border border-slate-200/60">
+          <div class="w-16 h-16 rounded-2xl bg-navy text-gold flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-dark mb-1">Konteks Permasalahan</span>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Terjadinya <strong class="text-navy">bullying antarsiswa</strong>, baik secara verbal maupun fisik, yang menyebabkan korban merasa takut, tidak percaya diri, dan enggan datang ke sekolah.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pemetaan 5 Unsur -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 relative">
+          <!-- Garis penghubung di desktop -->
+          <div class="hidden md:block absolute top-8 left-10 right-10 h-0.5 bg-gold/40 z-0"></div>
+
+          <div class="relative z-10 bg-white rounded-2xl p-4 border-2 border-slate-100 hover:border-gold hover:-translate-y-1 transition-all shadow-sm flex flex-col">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 rounded-full bg-navy text-gold font-heading font-extrabold text-xs flex items-center justify-center">1</span>
+              <span class="font-heading font-extrabold text-navy text-sm">WHO</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed flex-1">Guru, kepala sekolah, dan konselor.</p>
+          </div>
+
+          <div class="relative z-10 bg-white rounded-2xl p-4 border-2 border-slate-100 hover:border-gold hover:-translate-y-1 transition-all shadow-sm flex flex-col">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 rounded-full bg-navy text-gold font-heading font-extrabold text-xs flex items-center justify-center">2</span>
+              <span class="font-heading font-extrabold text-navy text-sm">SAYS WHAT</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed flex-1">Pesan tentang bahaya bullying dan pentingnya saling menghargai.</p>
+          </div>
+
+          <div class="relative z-10 bg-white rounded-2xl p-4 border-2 border-slate-100 hover:border-gold hover:-translate-y-1 transition-all shadow-sm flex flex-col">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 rounded-full bg-navy text-gold font-heading font-extrabold text-xs flex items-center justify-center">3</span>
+              <span class="font-heading font-extrabold text-navy text-sm">IN WHICH CHANNEL</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed flex-1">Seminar, poster, media sosial, dan sosialisasi kelas.</p>
+          </div>
+
+          <div class="relative z-10 bg-white rounded-2xl p-4 border-2 border-slate-100 hover:border-gold hover:-translate-y-1 transition-all shadow-sm flex flex-col">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 rounded-full bg-navy text-gold font-heading font-extrabold text-xs flex items-center justify-center">4</span>
+              <span class="font-heading font-extrabold text-navy text-sm">TO WHOM</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed flex-1">Seluruh siswa dan warga sekolah.</p>
+          </div>
+
+          <div class="relative z-10 bg-navy text-white rounded-2xl p-4 border-2 border-gold shadow-md hover:-translate-y-1 transition-all flex flex-col">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 rounded-full bg-gold text-navy font-heading font-extrabold text-xs flex items-center justify-center">5</span>
+              <span class="font-heading font-extrabold text-gold text-sm">WITH WHAT EFFECT</span>
+            </div>
+            <p class="text-sm text-slate-100 leading-relaxed flex-1">Siswa memahami dampak bullying dan berani mencegah serta melaporkannya.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Konten Tab 2: Coba Kasusmu Sendiri -->
+      <div id="content-custom" class="hidden bg-white rounded-3xl shadow-soft border border-slate-200/80 p-6 sm:p-8 md:p-10 animate-fade-slide">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Form Input -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-heading font-bold text-navy text-lg">Isi Skenario Kasusmu</h3>
+              <button
+                id="btn-fill-example"
+                type="button"
+                class="text-xs font-semibold text-navy bg-gold/20 hover:bg-gold/40 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+              >
+                Isi Contoh Lain
+              </button>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1">1. Who (Komunikator)</label>
+              <input id="in-who" type="text" placeholder="Contoh: Kementerian Kesehatan" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-surface border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold focus:border-navy text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1">2. Says What (Isi Pesan)</label>
+              <input id="in-says" type="text" placeholder="Contoh: Pentingnya mencuci tangan dengan sabun" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-surface border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold focus:border-navy text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1">3. In Which Channel (Media)</label>
+              <input id="in-channel" type="text" placeholder="Contoh: Iklan TV, TikTok, dan poster publik" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-surface border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold focus:border-navy text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1">4. To Whom (Penerima)</label>
+              <input id="in-whom" type="text" placeholder="Contoh: Masyarakat umum dan anak sekolah" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-surface border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold focus:border-navy text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1">5. With What Effect (Dampak)</label>
+              <input id="in-effect" type="text" placeholder="Contoh: Meningkatnya kebiasaan hidup bersih" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-surface border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold focus:border-navy text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1">2. Says What (Isi Pesan)</label>
+              <input id="in-says" type="text" placeholder="Contoh: Pentingnya mencuci tangan dengan sabun" class="w-full px-4 py-2.5 rounded-xl bg-surface border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold focus:border-navy text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1">3. In Which Channel (Media)</label>
+              <input id="in-channel" type="text" placeholder="Contoh: Iklan TV, TikTok, dan poster publik" class="w-full px-4 py-2.5 rounded-xl bg-surface border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold focus:border-navy text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1">4. To Whom (Penerima)</label>
+              <input id="in-whom" type="text" placeholder="Contoh: Masyarakat umum dan anak sekolah" class="w-full px-4 py-2.5 rounded-xl bg-surface border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold focus:border-navy text-sm transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1">5. With What Effect (Dampak)</label>
+              <input id="in-effect" type="text" placeholder="Contoh: Meningkatnya kebiasaan hidup bersih" class="w-full px-4 py-2.5 rounded-xl bg-surface border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold focus:border-navy text-sm transition" />
+            </div>
+          </div>
+
+          <!-- Pratinjau Diagram Linear -->
+          <div class="lg:col-span-6 bg-surface rounded-2xl p-6 border border-slate-200/70 flex flex-col justify-center">
+            <h4 class="text-xs font-bold uppercase tracking-widest text-slate-500 text-center mb-4">Pratinjau Alur Linear Kasusu</h4>
+            <div class="space-y-2.5" id="custom-preview">
+              <div class="bg-white rounded-xl p-3.5 border-l-4 border-navy shadow-sm flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-gold text-navy font-heading font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">WHO</span>
+                  <span id="out-who" class="text-sm font-semibold text-navy">Belum diisi...</span>
+                </div>
+              </div>
+              <div class="flex justify-center text-gold text-xs">▼</div>
+              <div class="bg-white rounded-xl p-3.5 border-l-4 border-navy shadow-sm flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-gold text-navy font-heading font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">SAYS WHAT</span>
+                  <span id="out-says" class="text-sm font-semibold text-navy">Belum diisi...</span>
+                </div>
+              </div>
+              <div class="flex justify-center text-gold text-xs">▼</div>
+              <div class="bg-white rounded-xl p-3.5 border-l-4 border-navy shadow-sm flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-gold text-navy font-heading font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">IN WHICH CHANNEL</span>
+                  <span id="out-channel" class="text-sm font-semibold text-navy">Belum diisi...</span>
+                </div>
+              </div>
+              <div class="flex justify-center text-gold text-xs">▼</div>
+              <div class="bg-white rounded-xl p-3.5 border-l-4 border-navy shadow-sm flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-gold text-navy font-heading font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <div>
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">TO WHOM</span>
+                  <span id="out-whom" class="text-sm font-semibold text-navy">Belum diisi...</span>
+                </div>
+              </div>
+              <div class="flex justify-center text-gold text-xs">▼</div>
+              <div class="bg-navy text-white rounded-xl p-3.5 border-l-4 border-gold shadow-md flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-gold text-navy font-heading font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+                <div>
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-gold/80">WITH WHAT EFFECT</span>
+                  <span id="out-effect" class="text-sm font-semibold text-white">Belum diisi...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PERBANDINGAN KELEBIHAN & KELEMAHAN -->
+    <section id="evaluasi" class="scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Evaluasi Kritis</span>
+        <h2 class="fluid-section-title font-heading font-extrabold text-navy mt-1">Kelebihan & Kelemahan</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Setiap model komunikasi memiliki kekuatan analisis sekaligus keterbatasan dalam menggambarkan realitas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Kartu Kelebihan -->
+        <div class="bg-white rounded-3xl shadow-soft border border-emerald-100 p-6 sm:p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+          <div class="flex items-center gap-3.5 mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-heading font-extrabold text-navy">Kelebihan</h3>
+              <p class="text-xs font-medium text-emerald-600">Keunggulan Model Lasswell</p>
+            </div>
+          </div>
+          <ul class="space-y-3.5 text-slate-700 text-sm sm:text-base">
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/50 border border-emerald-100/60">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+              <span>Mudah dipahami dan dipelajari.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/50 border border-emerald-100/60">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+              <span>Memiliki unsur komunikasi yang jelas dan sistematis.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/50 border border-emerald-100/60">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+              <span>Memudahkan analisis pengaruh pesan terhadap audiens.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/50 border border-emerald-100/60">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+              <span>Cocok untuk komunikasi massa.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kartu Kelemahan -->
+        <div class="bg-white rounded-3xl shadow-soft border border-rose-100 p-6 sm:p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+          <div class="flex items-center gap-3.5 mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-heading font-extrabold text-navy">Kelemahan</h3>
+              <p class="text-xs font-medium text-rose-600">Keterbatasan Model Lasswell</p>
+            </div>
+          </div>
+          <ul class="space-y-3.5 text-slate-700 text-sm sm:text-base">
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-rose-50/50 border border-rose-100/60">
+              <span class="w-2 h-2 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+              <span>Bersifat linear atau satu arah.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-rose-50/50 border border-rose-100/60">
+              <span class="w-2 h-2 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+              <span>Kurang memperhatikan umpan balik (<em>feedback</em>).</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-rose-50/50 border border-rose-100/60">
+              <span class="w-2 h-2 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+              <span>Kurang menggambarkan komunikasi dua arah.</span>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-rose-50/50 border border-rose-100/60">
+              <span class="w-2 h-2 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+              <span>Kurang memperhatikan gangguan komunikasi (<em>noise</em>).</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MINI KUIS UJI PEMAHAMAN -->
+    <section id="kuis" class="scroll-mt-20">
+      <div class="bg-white rounded-3xl shadow-soft border border-slate-200/80 overflow-hidden">
+        <div class="bg-navy px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold">Evaluasi Belajar</span>
+            <h2 class="fluid-section-title font-heading font-extrabold text-white mt-0.5">Mini Kuis Uji Pemahaman</h2>
+            <p class="text-slate-300 text-sm mt-1">Jawab 3 pertanyaan singkat berikut untuk menguji penguasaan materi.</p>
+          </div>
+          <div class="flex items-center justify-between sm:justify-center gap-3 bg-white/10 px-4 py-2.5 rounded-2xl border border-white/15 shrink-0">
+            <span class="text-xs text-slate-300 font-medium">Skor Kamu:</span>
+            <span id="quiz-score" class="text-xl sm:text-2xl font-heading font-extrabold text-gold">0 / 3</span>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="p-5 sm:p-8 space-y-8">
+          <!-- Soal dirender oleh JavaScript -->
+        </div>
+
+        <div id="quiz-footer" class="hidden px-5 sm:px-8 pb-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100 pt-6">
+          <div id="quiz-final-message" class="text-center sm:text-left"></div>
+          <button
+            id="btn-reset-quiz"
+            type="button"
+            class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-navy text-white font-heading font-semibold text-sm hover:bg-navy-light transition-all cursor-pointer"
+          >
+            Ulangi Kuis
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kesimpulan Ringkas -->
+    <section class="bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div class="absolute right-0 top-0 w-48 h-48 bg-gold/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="relative flex flex-col sm:flex-row items-start sm:items-center gap-5">
+        <div class="w-12 h-12 rounded-2xl bg-gold text-navy flex items-center justify-center shrink-0 shadow-glow">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>
+          </svg>
+        </div>
+        <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+          <strong class="text-gold">Kesimpulan:</strong> Model komunikasi Lasswell membantu kita memahami proses komunikasi melalui lima unsur utama, yaitu komunikator, pesan, media, penerima, dan dampak. Model ini memudahkan kita menganalisis bagaimana suatu pesan disampaikan dan bagaimana pengaruhnya terhadap audiens, khususnya dalam komunikasi massa.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    <p>Infografis Interaktif <strong>Model Komunikasi Lasswell (1948)</strong> • Dirancang untuk pembelajaran Ilmu Komunikasi</p>
+  </footer>
+
+  <!-- Script Interaktif -->
+  <script>
+    // ==============================
+    // 1. DATA & LOGIKA DIAGRAM ALUR
+    // ==============================
+    const lasswellSteps = [
+      {
+        id: 1,
+        title: "WHO",
+        subtitle: "Pengirim pesan / komunikator",
+        shortDesc: "Pengirim pesan atau komunikator yang memulai proses komunikasi.",
+        question: "Siapa yang menyampaikan pesan?",
+        definition: "Unsur pertama ini merujuk pada sumber atau komunikator yang berinisiatif menciptakan dan mengirimkan pesan kepada khalayak. Dalam kajian komunikasi, analisis terhadap 'Who' berkaitan dengan kredibilitas, tujuan, dan latar belakang pengirim pesan.",
+        role: "Menentukan arah, kredibilitas, serta niat awal dari pesan yang akan disebarkan (disebut juga control analysis).",
+        example: "Guru, kepala sekolah, konselor, atau lembaga media."
+      },
+      {
+        id: 2,
+        title: "SAYS WHAT",
+        subtitle: "Isi pesan yang disampaikan",
+        shortDesc: "Isi pesan yang disampaikan kepada khalayak.",
+        question: "Apa isi pesan yang dikatakan?",
+        definition: "Merupakan substansi, gagasan, informasi, atau simbol yang disampaikan oleh komunikator kepada penerima. Pesan dapat berupa teks, lisan, gambar, maupun kombinasi keduanya.",
+        role: "Menjadi inti kajian dalam analisis isi (content analysis) untuk mengetahui makna, nilai, dan struktur pesan.",
+        example: "Pesan tentang bahaya bullying dan pentingnya saling menghargai."
+      },
+      {
+        id: 3,
+        title: "IN WHICH CHANNEL",
+        subtitle: "Media atau saluran penyampaian",
+        shortDesc: "Media atau saluran penyampaian pesan.",
+        question: "Melalui saluran atau media apa pesan dikirim?",
+        definition: "Alat, perantara, atau platform yang digunakan untuk mengantarkan pesan dari komunikator kepada khalayak. Pemilihan saluran sangat memengaruhi jangkauan dan kecepatan pesan.",
+        role: "Fokus pada analisis media (media analysis) untuk memilih saluran yang paling efektif bagi target audiens.",
+        example: "Seminar, poster, media sosial, dan sosialisasi kelas."
+      },
+      {
+        id: 4,
+        title: "TO WHOM",
+        subtitle: "Penerima pesan / komunikan",
+        shortDesc: "Penerima pesan atau komunikan.",
+        question: "Kepada siapa pesan tersebut ditujukan?",
+        definition: "Khalayak, audiens, atau individu yang menjadi sasaran penerimaan pesan. Setiap audiens memiliki karakteristik, latar belakang, dan cara pemaknaan yang berbeda.",
+        role: "Mendasari analisis khalayak (audience analysis) agar pesan relevan dengan kebutuhan penerima.",
+        example: "Seluruh siswa dan warga sekolah."
+      },
+      {
+        id: 5,
+        title: "WITH WHAT EFFECT",
+        subtitle: "Dampak atau pengaruh komunikasi",
+        shortDesc: "Dampak atau pengaruh komunikasi pada penerima.",
+        question: "Dengan dampak atau efek apa pesan tersebut diterima?",
+        definition: "Perubahan yang terjadi pada penerima setelah menerima pesan, baik berupa perubahan pengetahuan (kognitif), sikap (afektif), maupun perilaku (konatif).",
+        role: "Menjadi tolok ukur keberhasilan komunikasi melalui analisis efek (effect analysis).",
+        example: "Siswa memahami dampak bullying dan berani mencegah serta melaporkannya."
+      }
+    ];
+
+    let activeStepIndex = 0;
+    let autoPlayTimer = null;
+
+    const nodesContainer = document.getElementById('diagram-nodes');
+    const detailPanel = document.getElementById('detail-panel');
+    const summaryTableBody = document.getElementById('summary-table-body');
+    const btnAutoplay = document.getElementById('btn-autoplay');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const textAutoplay = document.getElementById('text-autoplay');
+
+    function renderDiagramNodes() {
+      nodesContainer.innerHTML = lasswellSteps.map((step, idx) => `
+        <div>
+          <button
+            type="button"
+            onclick="selectStep(${idx})"
+            class="w-full text-left flex items-center gap-4 px-5 py-4 rounded-2xl border-2 transition-all duration-300 cursor-pointer ${
+              idx === activeStepIndex
+                ? 'node-active'
+                : 'bg-white text-slate-800 border-slate-200 hover:border-gold hover:shadow-md'
+            }"
+          >
+            <span class="node-badge w-10 h-10 rounded-full flex items-center justify-center font-heading font-extrabold text-sm shrink-0 transition-colors ${
+              idx === activeStepIndex ? 'bg-gold text-navy' : 'bg-navy text-gold'
+            }">
+              ${step.id}
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="font-heading font-extrabold text-base tracking-wide">${step.title}</div>
+              <div class="node-subtitle text-xs sm:text-sm truncate ${
+                idx === activeStepIndex ? 'text-slate-200' : 'text-slate-500'
+              }">${step.subtitle}</div>
+            </div>
+            <svg class="w-5 h-5 shrink-0 opacity-60" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+            </svg>
+          </button>
+          ${idx < lasswellSteps.length - 1 ? `
+            <div class="flex justify-center py-1">
+              <svg class="w-5 h-5 text-gold ${idx === activeStepIndex ? 'arrow-bounce' : 'opacity-60'}" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/>
+              </svg>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderDetailPanel() {
+      const step = lasswellSteps[activeStepIndex];
+      detailPanel.classList.remove('animate-fade-slide');
+      void detailPanel.offsetWidth; // trigger reflow untuk animasi
+      detailPanel.classList.add('animate-fade-slide');
+
+      detailPanel.innerHTML = `
+        <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-5 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 text-navy font-heading font-bold text-xs mb-2">
+              Unsur ${step.id} dari 5
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-heading font-extrabold text-navy">${step.title}</h3>
+            <p class="text-slate-500 text-sm font-medium mt-0.5">${step.subtitle}</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-navy text-gold font-heading font-extrabold text-xl flex items-center justify-center shrink-0 shadow-md">
+            ${step.id}
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-surface rounded-2xl p-4 border-l-4 border-gold">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Pertanyaan Kunci</span>
+            <p class="font-heading font-bold text-navy text-base">“${step.question}”</p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Definisi Lengkap</h4>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">${step.definition}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-navy mb-1">Peran dalam Proses</span>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${step.role}</p>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-navy mb-1">Contoh Penerapan</span>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${step.example}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSummaryTable() {
+      summaryTableBody.innerHTML = lasswellSteps.map((step, idx) => `
+        <tr onclick="selectStep(${idx})" class="cursor-pointer transition-colors ${
+          idx === activeStepIndex ? 'bg-gold/15' : 'hover:bg-surface'
+        }">
+          <td class="px-5 py-3 font-heading font-bold text-navy whitespace-nowrap">${step.title}</td>
+          <td class="px-5 py-3">${step.shortDesc}</td>
+        </tr>
+      `).join('');
+    }
+
+    function selectStep(index) {
+      activeStepIndex = index;
+      renderDiagramNodes();
+      renderDetailPanel();
+      renderSummaryTable();
+    }
+
+    function toggleAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        textAutoplay.textContent = 'Putar Alur';
+      } else {
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+        textAutoplay.textContent = 'Hentikan';
+        autoPlayTimer = setInterval(() => {
+          activeStepIndex = (activeStepIndex + 1) % lasswellSteps.length;
+          renderDiagramNodes();
+          renderDetailPanel();
+          renderSummaryTable();
+        }, 2500);
+      }
+    }
+
+    btnAutoplay.addEventListener('click', toggleAutoPlay);
+
+    // ==============================
+    // 2. LOGIKA TAB BEDAH KASUS
+    // ==============================
+    const tabBullying = document.getElementById('tab-bullying');
+    const tabCustom = document.getElementById('tab-custom');
+    const contentBullying = document.getElementById('content-bullying');
+    const contentCustom = document.getElementById('content-custom');
+
+    tabBullying.addEventListener('click', () => {
+      tabBullying.classList.add('bg-navy', 'text-white', 'shadow-sm');
+      tabBullying.classList.remove('text-slate-600', 'hover:bg-surface', 'hover:text-navy');
+      tabCustom.classList.remove('bg-navy', 'text-white', 'shadow-sm');
+      tabCustom.classList.add('text-slate-600', 'hover:bg-surface', 'hover:text-navy');
+      contentBullying.classList.remove('hidden');
+      contentCustom.classList.add('hidden');
+    });
+
+    tabCustom.addEventListener('click', () => {
+      tabCustom.classList.add('bg-navy', 'text-white', 'shadow-sm');
+      tabCustom.classList.remove('text-slate-600', 'hover:bg-surface', 'hover:text-navy');
+      tabBullying.classList.remove('bg-navy', 'text-white', 'shadow-sm');
+      tabBullying.classList.add('text-slate-600', 'hover:bg-surface', 'hover:text-navy');
+      contentCustom.classList.remove('hidden');
+      contentBullying.classList.add('hidden');
+    });
+
+    // Live Preview Input Kasus Mandiri
+    const bindings = [
+      { input: 'in-who', output: 'out-who' },
+      { input: 'in-says', output: 'out-says' },
+      { input: 'in-channel', output: 'out-channel' },
+      { input: 'in-whom', output: 'out-whom' },
+      { input: 'in-effect', output: 'out-effect' }
+    ];
+
+    bindings.forEach(({ input, output }) => {
+      const elIn = document.getElementById(input);
+      const elOut = document.getElementById(output);
+      elIn.addEventListener('input', () => {
+        elOut.textContent = elIn.value.trim() || 'Belum diisi...';
+      });
+    });
+
+    document.getElementById('btn-fill-example').addEventListener('click', () => {
+      const example = {
+        'in-who': 'Kementerian Lingkungan Hidup',
+        'in-says': 'Kampanye kurangi sampah plastik sekali pakai',
+        'in-channel': 'Video singkat di media sosial & baliho kota',
+        'in-whom': 'Generasi muda dan masyarakat perkotaan',
+        'in-effect': 'Masyarakat mulai rutin membawa tas belanja kain'
+      };
+      Object.entries(example).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        el.value = val;
+        el.dispatchEvent(new Event('input'));
+      });
+    });
+
+    // ==============================
+    // 3. LOGIKA MINI KUIS
+    // ==============================
+    const quizData = [
+      {
+        question: "Manakah urutan yang benar dari 5 unsur dalam Model Komunikasi Lasswell?",
+        options: [
+          "Who → Says What → To Whom → In Which Channel → With What Effect",
+          "Who → Says What → In Which Channel → To Whom → With What Effect",
+          "Who → In Which Channel → Says What → To Whom → With What Effect",
+          "Says What → Who → In Which Channel → With What Effect → To Whom"
+        ],
+        correct: 1,
+        explanation: "Urutan baku Lasswell adalah: Who (siapa) → Says What (mengatakan apa) → In Which Channel (melalui saluran apa) → To Whom (kepada siapa) → With What Effect (dengan dampak apa)."
+      },
+      {
+        question: "Berikut ini yang merupakan salah satu kelemahan utama Model Lasswell adalah...",
+        options: [
+          "Unsur-unsurnya terlalu rumit untuk dipelajari",
+          "Tidak dapat digunakan untuk menganalisis komunikasi massa",
+          "Bersifat linear (satu arah) dan kurang memperhatikan umpan balik (feedback)",
+          "Tidak mencantumkan dampak atau efek komunikasi"
+        ],
+        correct: 2,
+        explanation: "Model Lasswell bersifat satu arah (linear), sehingga belum menggambarkan komunikasi dua arah, umpan balik (feedback), maupun gangguan komunikasi (noise)."
+      },
+      {
+        question: "Pada kasus pencegahan bullying di sekolah, penggunaan poster, seminar, dan media sosial termasuk ke dalam unsur...",
+        options: [
+          "Says What",
+          "To Whom",
+          "With What Effect",
+          "In Which Channel"
+        ],
+        correct: 3,
+        explanation: "Poster, seminar, dan media sosial merupakan media atau saluran penyampaian pesan, sehingga termasuk unsur 'In Which Channel'."
+      }
+    ];
+
+    let userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizData.map((q, qIdx) => `
+        <div class="space-y-3" id="q-block-${qIdx}">
+          <p class="font-heading font-bold text-navy text-base sm:text-lg">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-gold text-navy text-sm font-extrabold mr-2">${qIdx + 1}</span>
+            ${q.question}
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-0 sm:pl-9">
+            ${q.options.map((opt, oIdx) => {
+              const answered = userAnswers[qIdx] !== undefined;
+              const isSelected = userAnswers[qIdx] === oIdx;
+              const isCorrect = q.correct === oIdx;
+              let btnClass = "bg-surface border-slate-200 text-slate-700 hover:border-navy hover:bg-white";
+              if (answered) {
+                if (isCorrect) {
+                  btnClass = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                } else if (isSelected && !isCorrect) {
+                  btnClass = "bg-rose-50 border-rose-400 text-rose-800";
+                } else {
+                  btnClass = "bg-slate-50 border-slate-100 text-slate-400";
+                }
+              }
+              return `
+                <button
+                  type="button"
+                  ${answered ? 'disabled' : ''}
+                  onclick="answerQuestion(${qIdx}, ${oIdx})"
+                  class="text-left min-h-[48px] p-3.5 rounded-xl border-2 text-sm transition-all cursor-pointer disabled:cursor-default ${btnClass}"
+                >
+                  ${opt}
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${userAnswers[qIdx] !== undefined ? `
+            <div class="sm:ml-9 p-3.5 rounded-xl text-sm animate-fade-slide ${
+              userAnswers[qIdx] === q.correct
+                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                : 'bg-amber-50 text-amber-900 border border-amber-200'
+            }">
+              <strong>${userAnswers[qIdx] === q.correct ? 'Benar!' : 'Kurang tepat.'}</strong> ${q.explanation}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      updateQuizScore();
+    }
+
+    function answerQuestion(qIdx, oIdx) {
+      if (userAnswers[qIdx] !== undefined) return;
+      userAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      let score = 0;
+      const totalAnswered = Object.keys(userAnswers).length;
+      quizData.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correct) score++;
+      });
+      document.getElementById('quiz-score').textContent = `${score} / ${quizData.length}`;
+
+      const footer = document.getElementById('quiz-footer');
+      const finalMsg = document.getElementById('quiz-final-message');
+      if (totalAnswered === quizData.length) {
+        footer.classList.remove('hidden');
+        if (score === 3) {
+          finalMsg.innerHTML = `<span class="font-heading font-extrabold text-emerald-600 text-lg">Luar Biasa! 🎉</span><p class="text-sm text-slate-600">Kamu menguasai seluruh konsep Model Komunikasi Lasswell dengan sempurna.</p>`;
+        } else {
+          finalMsg.innerHTML = `<span class="font-heading font-extrabold text-navy text-lg">Kerja Bagus!</span><p class="text-sm text-slate-600">Kamu menjawab benar ${score} dari ${quizData.length} soal. Coba ulangi untuk skor sempurna.</p>`;
+        }
+      } else {
+        footer.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+      userAnswers = {};
+      renderQuiz();
+    });
+
+    // Inisialisasi Awal
+    renderDiagramNodes();
+    renderDetailPanel();
+    renderSummaryTable();
+    renderQuiz();
+  </script>
+</body>
+</html>
